@@ -87,6 +87,10 @@ class Atlas:
         if not self.group:
             self.logger.warning("Note! The Atlas client has been initialized without a Group/Project, some endpoints"
                                 "will not function without a Group or project.")
+            
+    def set_cluster(self, cluster):
+            self.cluster = cluster
+
 
     class _Clusters:
         """Clusters API
@@ -513,6 +517,8 @@ class Atlas:
                         out_list.append(host)
                     elif host.cluster_name_alias.lower() == for_cluster.lower():
                         out_list.append(host)
+                    elif for_cluster.lower().startswith(host.cluster_name_alias.lower()):
+                        out_list.append(host)
                 self.host_list = out_list
             else:
                 self.host_list = self._get_all_hosts(iterable=True)
@@ -862,7 +868,7 @@ class Atlas:
             if iterable:
                 measurements = return_val.get('measurements')
                 measurements_count = len(measurements)
-                self.logger.info('There are {} measurements.'.format(measurements_count))
+                #self.logger.info('There are {} measurements.'.format(measurements_count))
 
                 for each in measurements:
                     measurement_obj = AtlasMeasurement(name=each.get('name'),

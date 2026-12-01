@@ -148,6 +148,9 @@ class Host(object):
 
             self.log_files: Optional[List[HostLogFile]] = None
 
+    def __str__(self):
+        return f"Host: {self.hostname}:{self.port}"
+    
     def get_measurement_for_host(self, atlas_obj, granularity: Optional[AtlasGranularities] = None,
                                  period: Optional[AtlasPeriods] = None,
                                  measurement: Optional[AtlasMeasurementTypes] = None,
