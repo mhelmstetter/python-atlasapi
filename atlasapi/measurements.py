@@ -20,8 +20,8 @@ class StatisticalValues:
             self.mean: float = float(mean(clean_list(data_list)))
             self.min: float = float(min(clean_list(data_list)))
             self.max: float = float(max(clean_list(data_list)))
-        except StatisticsError:
-            logger.warning('Could not compute statistical values.')
+        except StatisticsError as err:
+            logger.warning(f'Could not compute statistical values: {err}')
             self.samples: int = 0
             self.mean: float = 0
             self.min: float = 0
@@ -52,8 +52,8 @@ class StatisticalValuesFriendly:
                 self.min: str = hf.format_number(min(clean_list(data_list)))
                 self.max: str = hf.format_number(max(clean_list(data_list)))
 
-        except StatisticsError:
-            logger.warning('Could not compute statistical values.')
+        except StatisticsError as err:
+            logger.warning(f'Could not compute statistical values: {err}')
             self.mean: str = 'No Value'
             self.min: str = 'No value'
             self.max: str = 'No value'
